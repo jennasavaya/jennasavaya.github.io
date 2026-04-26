@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenna Savaya | Construction Estimator Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate:     #1C2B3A;
+    --slate-mid: #243347;
+    --gold:      #C9973A;
+    --gold-lt:   #E8B96A;
+    --gold-wash: #F9F4EC;
+    --off:       #F5F3EF;
+    --warm:      #E9E4DA;
+    --mid:       #B8B0A4;
+    --dark:      #5A5550;
+    --text:      #2A2722;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--slate);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ───────────────────────────────────────────────────── */
+  .hero {
+    background: var(--slate);
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border: 1px solid rgba(201,151,58,0.15);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40px;
+    width: 200px; height: 200px;
+    border: 1px solid rgba(201,151,58,0.10);
+    border-radius: 50%;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 88px);
+    font-weight: 300;
+    color: #F0EBE0;
+    line-height: 0.95;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--mid);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta span {
+    font-size: 13px;
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-meta span::before {
+    content: '';
+    display: inline-block;
+    width: 16px; height: 1px;
+    background: var(--gold);
+  }
+
+  /* ── GOLD DIVIDER ────────────────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, rgba(201,151,58,0.2) 60%, transparent 100%);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── MAIN CONTENT ────────────────────────────────────────────── */
+  .main {
+    background: var(--off);
+    padding: 72px 60px 80px;
+  }
+
+  .main-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--warm);
+  }
+
+  /* ── STATS ROW ───────────────────────────────────────────────── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--warm);
+    border: 1px solid var(--warm);
+    margin-bottom: 72px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: white;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── ESTIMATE CARDS ──────────────────────────────────────────── */
+  .estimates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 72px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--warm);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(28,43,58,0.12);
+  }
+
+  .card-accent {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+  }
+
+  .card-body {
+    padding: 28px 28px 24px;
+  }
+
+  .card-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--dark);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 56px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--warm);
+  }
+
+  .card-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .card-meta-label { color: var(--mid); }
+  .card-meta-val   { color: var(--slate); font-weight: 500; }
+
+  .card-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--slate);
+    color: #F0EBE0;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+
+  .card-btn:hover { background: var(--gold); color: white; }
+
+  /* ── MODAL ───────────────────────────────────────────────────── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,43,58,0.85);
+    z-index: 1000;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--off);
+    width: 100%;
+    max-width: 900px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: auto;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .modal-header {
+    background: var(--slate);
+    padding: 28px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .modal-header-text {}
+
+  .modal-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #F0EBE0;
+  }
+
+  .modal-close {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--mid);
+    width: 36px; height: 36px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.1); color: white; }
+
+  .modal-body { padding: 36px; }
+
+  /* ── ESTIMATE TABLE STYLES ───────────────────────────────────── */
+  .est-project-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .est-project-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--slate);
+    font-weight: 600;
+  }
+
+  .est-project-addr {
+    font-size: 12px;
+    color: var(--dark);
+    margin-top: 4px;
+  }
+
+  .est-badge {
+    background: var(--slate);
+    color: var(--gold-lt);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* Summary phase table */
+  .phase-summary {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+
+  .phase-summary th {
+    background: var(--slate);
+    color: #F0EBE0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+  }
+
+  .phase-summary th:last-child { text-align: right; }
+
+  .phase-summary td {
+    padding: 10px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--warm);
+  }
+
+  .phase-summary tr:nth-child(even) td { background: var(--off); }
+  .phase-summary tr:hover td { background: var(--gold-wash); }
+
+  .phase-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gold);
+    width: 40px;
+  }
+
+  .phase-name { color: var(--slate); font-weight: 400; }
+
+  .phase-amt {
+    text-align: right;
+    font-weight: 500;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  .grand-row td {
+    background: var(--slate) !important;
+    color: #F0EBE0;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 14px;
+  }
+
+  .grand-row td:last-child {
+    color: var(--gold-lt);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* Line items table */
+  .est-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 12px;
+  }
+
+  .est-table th {
+    background: var(--slate);
+    color: #F0EBE0;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 9px 12px;
+    text-align: left;
+  }
+
+  .est-table th.r { text-align: right; }
+
+  .est-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--warm);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .est-table tr:nth-child(even) td { background: var(--off); }
+
+  .est-table td.r { text-align: right; white-space: nowrap; font-weight: 500; }
+
+  .est-table .desc-main { font-weight: 500; color: var(--slate); margin-bottom: 2px; }
+  .est-table .desc-sub  { color: var(--mid); font-size: 11px; }
+
+  .section-hdr td {
+    background: var(--gold-wash) !important;
+    color: var(--gold) !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 12px !important;
+    border-top: 1px solid var(--gold) !important;
+  }
+
+  .subtotal-row td {
+    background: var(--off) !important;
+    font-weight: 500;
+    border-top: 2px solid var(--gold);
+  }
+
+  .subtotal-row td.r { color: var(--gold); font-size: 13px; }
+
+  .grand-total-row td {
+    background: var(--slate) !important;
+    color: #F0EBE0 !important;
+    font-weight: 500;
+    padding: 12px !important;
+    font-size: 13px !important;
+  }
+
+  .grand-total-row td.r {
+    color: var(--gold-lt) !important;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px !important;
+    font-weight: 600;
+  }
+
+  /* Phase tabs */
+  .phase-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .phase-tab {
+    padding: 7px 14px;
+    border: 1px solid var(--warm);
+    background: white;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--dark);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+
+  .phase-tab:hover { border-color: var(--gold); color: var(--gold); }
+  .phase-tab.active { background: var(--slate); color: var(--gold-lt); border-color: var(--slate); }
+
+  .phase-content { display: none; }
+  .phase-content.active { display: block; }
+
+  /* ── ABOUT STRIP ─────────────────────────────────────────────── */
+  .about-strip {
+    background: var(--slate);
+    padding: 56px 60px;
+  }
+
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: #F0EBE0;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .about-text h2 em { color: var(--gold-lt); font-style: italic; }
+
+  .about-text p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.75;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--mid);
+  }
+
+  .skill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  .footer {
+    background: #141E28;
+    padding: 32px 60px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: var(--mid);
+  }
+
+  .footer a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .hero, .main, .about-strip, .footer { padding-left: 24px; padding-right: 24px; }
+    .estimates-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .about-inner { grid-template-columns: 1fr; gap: 32px; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Construction Estimating Portfolio</p>
+    <h1>Jenna<br><em>Savaya</em></h1>
+    <p class="hero-sub">Project Manager & Construction Estimator with hands-on experience across residential remodels, new builds, and commercial projects in the Phoenix metro area.</p>
+    <div class="hero-meta">
+      <span>Mesa, AZ</span>
+      <span>480.580.8974</span>
+      <span>jennasavaya1@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="margin: 0 auto;"></div>
+
+<!-- ── MAIN ────────────────────────────────────────────────────────── -->
+<section class="main">
+  <div class="main-inner">
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val">$1.2M+</div>
+        <div class="stat-lbl">Estimated Value</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">7</div>
+        <div class="stat-lbl">Construction Phases</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">3</div>
+        <div class="stat-lbl">Project Estimates</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">6,141</div>
+        <div class="stat-lbl">SF New Build Estimated</div>
+      </div>
+    </div>
+
+    <!-- Estimates -->
+    <p class="section-label">Work Samples — Estimates</p>
+
+    <div class="estimates-grid">
+
+      <!-- CARD 1: Saddle Horn -->
+      <div class="card" onclick="openModal('saddle')">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <p class="card-tag">New Build — 7 Phases</p>
+          <h3 class="card-title">Saddle Horn Residence</h3>
+          <p class="card-sub">New ground-up single-family residence. Full phased estimate from site work through exterior finishes. Owner-builder pricing — no GC markup.</p>
+          <div class="card-meta">
+            <div class="card-meta-row"><span class="card-meta-label">Location</span><span class="card-meta-val">Scottsdale, AZ 85255</span></div>
+            <div class="card-meta-row"><span class="card-meta-label">Total SF</span><span class="card-meta-val">6,141 SF</span></div>
+            <div class="card-meta-row"><span class="card-meta-label">Total Estimate</span><span class="card-meta-val">$1,234,186</span></div>
+          </div>
+        </div>
+        <div onclick="openModal('saddle')" class="card-btn" style="display:block;padding:14px;background:var(--slate);color:#F0EBE0;text-align:center;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;">View Estimate</div>
+      </div>
+
+      <!-- CARD 2: 75th Ave Block Wall -->
+      <div class="card" onclick="openModal('blockwall')">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <p class="card-tag">Commercial — Site Work</p>
+          <h3 class="card-title">75th Ave Block Wall</h3>
+          <p class="card-sub">CMU block wall and ornamental metal fencing for a commercial property. Includes site prep, gravel, and haul-away. Contractor pricing basis.</p>
+          <div class="card-meta">
+            <div class="card-meta-row"><span class="card-meta-label">Location</span><span class="card-meta-val">Phoenix, AZ 85043</span></div>
+            <div class="card-meta-row"><span class="card-meta-label">Scope</span><span class="card-meta-val">300 LF Block + 25 LF Fence</span></div>
+            <div class="card-meta-row"><span class="card-meta-label">Total Estimate</span><span class="card-meta-val">$55,200</span></div>
+          </div>
+        </div>
+        <div onclick="openModal('blockwall')" class="card-btn" style="display:block;padding:14px;background:var(--slate);color:#F0EBE0;text-align:center;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;">View Estimate</div>
+      </div>
+
+      <!-- CARD 3: Chapman Residence -->
+      <div class="card" onclick="openModal('chapman')">
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <p class="card-tag">Residential — Full Scope Completion</p>
+          <h3 class="card-title">Chapman Residence</h3>
+          <p class="card-sub">Comprehensive final-phase estimate covering 32 line items across electrical, interior finishes, fireplace build, pool, landscaping, and exterior work.</p>
+          <div class="card-meta">
+            <div class="card-meta-row"><span class="card-meta-label">Location</span><span class="card-meta-val">Phoenix, AZ 85018</span></div>
+            <div class="card-meta-row"><span class="card-meta-label">Scope</span><span class="card-meta-val">7 Trade Sections</span></div>
+            <div class="card-meta-row"><span class="card-meta-label">Total Estimate</span><span class="card-meta-val">$74,706</span></div>
+          </div>
+        </div>
+        <div onclick="openModal('chapman')" class="card-btn" style="display:block;padding:14px;background:var(--slate);color:#F0EBE0;text-align:center;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;">View Estimate</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT STRIP ──────────────────────────────────────────────────── -->
+<section class="about-strip">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2>Building precision<br>into every <em>estimate</em></h2>
+      <p>Construction-focused Project Manager with hands-on experience in estimating, budgeting, and full project lifecycle support. Proven ability to analyze costs, build tracking systems, and support preconstruction through closeout across residential and commercial projects.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-item"><div class="skill-dot"></div>Construction Estimating</div>
+      <div class="skill-item"><div class="skill-dot"></div>Budget Development</div>
+      <div class="skill-item"><div class="skill-dot"></div>Quantity Take-Off (QTO)</div>
+      <div class="skill-item"><div class="skill-dot"></div>Vendor Coordination</div>
+      <div class="skill-item"><div class="skill-dot"></div>Procore & Excel</div>
+      <div class="skill-item"><div class="skill-dot"></div>Change Order Management</div>
+      <div class="skill-item"><div class="skill-dot"></div>Risk Assessment</div>
+      <div class="skill-item"><div class="skill-dot"></div>Cost Control</div>
+      <div class="skill-item"><div class="skill-dot"></div>RFI Management</div>
+      <div class="skill-item"><div class="skill-dot"></div>Subcontractor Mgmt</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p>Jenna Savaya &nbsp;|&nbsp; Construction Estimator &nbsp;|&nbsp; Mesa, AZ &nbsp;|&nbsp; <a href="mailto:jennasavaya1@gmail.com">jennasavaya1@gmail.com</a> &nbsp;|&nbsp; 480.580.8974</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- MODALS -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+
+    <div class="modal-header">
+      <div class="modal-header-text">
+        <p class="modal-tag" id="modal-tag"></p>
+        <h2 class="modal-title" id="modal-title"></h2>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">&#x2715;</button>
+    </div>
+
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ── ESTIMATE DATA ────────────────────────────────────────────────────
+
+const estimates = {
+
+  // ── SADDLE HORN ─────────────────────────────────────────────────
+  saddle: {
+    tag: "New Single-Family Residence — Owner-Builder",
+    title: "Saddle Horn Residence — Phased Estimate",
+    addr: "8110 E Saddle Horn Rd, Scottsdale AZ 85255  |  Lot 78, Happy Valley Ranch  |  6,141 SF",
+    badge: "Owner-Builder Pricing",
+    phases: [
+      { num: 1, name: "Site Work, Grading & Utilities",           total: "$114,930" },
+      { num: 2, name: "Foundation & Concrete",                    total: "$134,794" },
+      { num: 3, name: "Framing & Structural",                     total: "$177,089" },
+      { num: 4, name: "Roofing & Exterior Envelope",              total: "$226,952" },
+      { num: 5, name: "Mechanical, Plumbing & Electrical",        total: "$135,146" },
+      { num: 6, name: "Interior Finishes",                        total: "$289,176" },
+      { num: 7, name: "Exterior Finishes, Landscape & Hardscape", total: "$156,099" },
+    ],
+    grand: "$1,234,186",
+    sf: "$296 / livable SF  |  $201 / total SF",
+    detail: {
+      1: {
+        sections: [
+          { name: "SITE PREPARATION & DEMOLITION", rows: [
+            ["Mobilization & Temp Facilities","Portable toilet, temp power, site fencing","1","LS","$1,800","$1,800"],
+            ["Site Clearing & Grubbing","Clear vegetation, debris, haul off","38,706","SF","$0.08","$3,097"],
+            ["Rough Grading — Cut & Fill","Owner-operator equipment, per civil plan","1","LS","$9,500","$9,500"],
+            ["Compaction Testing","Third-party geotech reports","1","LS","$1,800","$1,800"],
+            ["Erosion Control","Silt fence, inlet protection","1","LS","$600","$600"],
+          ]},
+          { name: "RETAINING WALLS (CMU — Per Structural Details)", rows: [
+            ['4 ft CMU Retaining Wall (Detail 4NL4)','8" CMU, grouted, #4 rebar @ 16" O.C.','240','LF','$58','$13,920'],
+            ['5 ft CMU Retaining Wall (Detail 5NL4)','8" CMU grouted, gravel pocket, weep holes','120','LF','$70','$8,400'],
+            ['6 ft CMU Retaining Wall (Detail 6NL4)','12" CMU, #5 rebar @ 12" O.C.','80','LF','$88','$7,040'],
+            ['Site Retention Walls — Perimeter','Native stone rip-rap face, owner-sourced','1','LS','$7,200','$7,200'],
+            ['Retaining Wall Footings','Concrete at cost','60','CY','$145','$8,700'],
+          ]},
+          { name: "UNDERGROUND UTILITIES & SITE SERVICES", rows: [
+            ['Water Service Tap & Meter (1.5" PVC)','City tap fees + materials + labor','1','LS','$4,200','$4,200'],
+            ['8" PVC Sewer Line — Main','Materials + sub labor','1','LS','$5,800','$5,800'],
+            ['Underground Propane Tank','Tank + install, separate permit','1','LS','$3,200','$3,200'],
+            ['Underground Communications Conduit','Conduit, pull boxes, sleeve only','1','LS','$1,800','$1,800'],
+            ['Drainage — Underground Site Drain','Both sides of lot, outlet to street','1','LS','$5,200','$5,200'],
+            ['Driveway — Concrete Base & Paver Material','Concrete or paver at cost, owner installs','3,200','SF','$8.50','$27,200'],
+          ]},
+        ],
+        subtotal: "$109,457", contingency: "$5,473 (5%)", total: "$114,930"
+      },
+      2: {
+        sections: [
+          { name: "FOOTINGS", rows: [
+            ['Continuous Perimeter Footings','Ready-mix 2,500 psi, forms, #4 rebar','650','LF','$42','$27,300'],
+            ['Interior Bearing Footings & Pads','Thickened edges + isolated pads','1','LS','$7,500','$7,500'],
+            ['Rebar — Footings (#4 cont. + verticals)','Material + tie labor','1','LS','$4,800','$4,800'],
+            ['Special Inspection — Soils & Concrete','Geotech per plan requirement','1','LS','$3,200','$3,200'],
+          ]},
+          { name: "SLAB ON GRADE", rows: [
+            ['Slab — Main Residence (4,165 SF)','4" slab, 2,500 psi, WWF, vapor barrier','4,165','SF','$5.50','$22,908'],
+            ['Slab — Garage (917 SF)','4" slab, broom finish','917','SF','$4.80','$4,402'],
+            ['Slab — Entry & Patios (1,549 SF)','Entry tower + front/rear covered patios','1,549','SF','$5.00','$7,745'],
+            ['Vapor Barrier (10 mil poly)','Full under-slab coverage','6,141','SF','$0.28','$1,720'],
+            ['Concrete Pump Truck','Per pour, estimated 3 pours','3','EA','$1,800','$5,400'],
+          ]},
+          { name: "STEM WALLS & FLATWORK", rows: [
+            ['CMU Stem Walls — Perimeter (8")','Block material + grout + labor','650','LF','$48','$31,200'],
+            ['Grade Beams — Load Bearing','Per structural, concrete + rebar','1','LS','$6,200','$6,200'],
+            ['Misc. Flatwork — Steps, Pads','Gas meter pad, landings, mechanical pads','1','LS','$2,000','$2,000'],
+          ]},
+        ],
+        subtotal: "$128,375", contingency: "$6,419 (5%)", total: "$134,794"
+      },
+      3: {
+        sections: [
+          { name: "EXTERIOR WALL FRAMING", rows: [
+            ['Exterior Walls (2×6 @ 16" O.C.)','Lumber + framing labor, treated bottom plate','6,500','SF wall','$5.80','$37,700'],
+            ['Exterior Sheathing 7/16" OSB + Housewrap','Material + staple labor','6,500','SF','$1.80','$11,700'],
+            ['Window & Door Headers (LVL)','Material only — owner installs','1','LS','$7,200','$7,200'],
+            ['Entry Tower Framing','Special structural framing','1','LS','$4,800','$4,800'],
+          ]},
+          { name: "INTERIOR WALL FRAMING", rows: [
+            ['Interior Non-Bearing Walls (2×4)','Lumber + labor, blocking + backing','8,200','SF wall','$3.20','$26,240'],
+            ['Interior Bearing Walls (2×6)','Per structural, material + labor','2,400','SF wall','$4.80','$11,520'],
+            ['Plumbing Walls (2×6 wet walls)','Material + labor','800','SF wall','$5.00','$4,000'],
+            ['Sound Batt — Interior Walls','Material only (R-11 batt)','3,500','SF wall','$0.85','$2,975'],
+          ]},
+          { name: "ROOF STRUCTURE", rows: [
+            ['Engineered Trusses (Deferred Submittal)','Truss material + crane set — tile loading','6,141','SF','$4.80','$29,477'],
+            ['Roof Sheathing 7/16" OSB','Material + nail labor','6,141','SF','$1.60','$9,826'],
+            ['Fascia, Barge Boards & Trim','Lumber + labor','1','LS','$5,400','$5,400'],
+            ['Blocking, Fire Stops, Attic Access','Per general notes','1','LS','$2,400','$2,400'],
+            ['Structural Steel Allowance','If req\'d per engineer','1','LS','$6,500','$6,500'],
+          ]},
+          { name: "GARAGE", rows: [
+            ['Garage Wall Framing + Fire-Rated Wall','Material + labor, 5/8" Type X on garage side','917','SF','$7.50','$6,878'],
+            ['Garage Door Headers (LVL — 3 openings)','Material + labor','3','EA','$680','$2,040'],
+          ]},
+        ],
+        subtotal: "$168,656", contingency: "$8,433 (5%)", total: "$177,089"
+      },
+      4: {
+        sections: [
+          { name: "ROOFING — SPANISH TILE", rows: [
+            ['Spanish Tile — Material (Pima Beige equiv.)','Tile only at wholesale cost','62','SQ','$480','$29,760'],
+            ['Tile Roofing Labor — Install','Battens, underlayment, set tile','62','SQ','$280','$17,360'],
+            ['30 lb. Felt Underlayment (2 layers)','Material + labor','6,141','SF','$0.32','$1,965'],
+            ['Ridge, Hip & Valley Tile','Material + mortar labor','480','LF','$10','$4,800'],
+            ['Roof Flashing — All Penetrations','Galvanized/aluminum, labor + material','1','LS','$3,200','$3,200'],
+            ['Gutters & Downspouts (aluminum seamless)','Material + install','320','LF','$12','$3,840'],
+          ]},
+          { name: "EXTERIOR STUCCO SYSTEM", rows: [
+            ['Metal Lath & WRB over Sheathing','Material + staple labor','9,200','SF','$1.10','$10,120'],
+            ['3-Coat Stucco — Labor','Scratch, brown, finish coats','9,200','SF','$5.20','$47,840'],
+            ['Stucco Material (bags + color coat)','At supplier cost','9,200','SF','$1.60','$14,720'],
+            ['Stone Veneer Accent — Material','Owner-sourced native/cultured stone','1,200','SF','$14','$16,800'],
+            ['Stone Veneer Labor','Set, grout, seal','1,200','SF','$8','$9,600'],
+            ['Stucco Trim Bands & Arch Details','Hand-formed details, entry arch','1','LS','$6,500','$6,500'],
+          ]},
+          { name: "WINDOWS & EXTERIOR DOORS", rows: [
+            ['Exterior Windows — Dual Pane (28 units)','At wholesale — aluminum clad, U≤0.40','28','EA','$750','$21,000'],
+            ['Window Installation Labor','Flash, set, caulk, seal','28','EA','$180','$5,040'],
+            ['Entry Doors — Custom Iron/Wood (4)','Material at trade cost','4','EA','$1,800','$7,200'],
+            ['Slider & French Patio Doors (6)','Dual pane, trade pricing','6','EA','$1,400','$8,400'],
+            ['Garage Doors — Insulated Steel (3)','Material + spring/track hardware','3','EA','$1,600','$4,800'],
+            ['Exterior Door Installation Labor','All doors, weatherstrip, threshold','1','LS','$3,200','$3,200'],
+          ]},
+        ],
+        subtotal: "$216,145", contingency: "$10,807 (5%)", total: "$226,952"
+      },
+      5: {
+        sections: [
+          { name: "MECHANICAL — HVAC", rows: [
+            ['Goodman Outdoor Unit GSZ-48061A*','Equipment at wholesale cost','1','EA','$4,200','$4,200'],
+            ['Goodman Fan Coil AVM1960D14A*','Equipment at wholesale cost','1','EA','$1,600','$1,600'],
+            ['Ductwork — Sheet Metal Supply & Flex Return','Material + labor, per mech. plan','6,141','SF','$2.80','$17,195'],
+            ['Attic Platform & Access Framing','Per M-2 requirements','1','LS','$1,200','$1,200'],
+            ['HVAC Installation Labor (owner sub)','Owner-hired HVAC tech','1','LS','$4,800','$4,800'],
+            ['Exhaust Fans — 3 units (Delta Breez)','Equipment + install per M-2','3','EA','$220','$660'],
+            ['Dryer Duct — Rigid Metal','Per code detail M-2, tag & label','1','LS','$380','$380'],
+            ['ERV / Fresh Air Intake Unit','Equipment at wholesale','1','LS','$2,400','$2,400'],
+            ['Gas Piping — Interior (licensed sub)','Branch lines to all appliances','1','LS','$3,800','$3,800'],
+          ]},
+          { name: "PLUMBING", rows: [
+            ['Plumbing Rough-In — DWV (ABS)','Licensed plumber, materials + labor','1','LS','$14,000','$14,000'],
+            ['Plumbing Supply — PEX Manifold System','Material + labor','1','LS','$8,500','$8,500'],
+            ['Tankless Water Heater — Gas (10 GPM)','Unit at wholesale + install','1','EA','$1,900','$1,900'],
+            ['Recirculation Pump System','Pump + controls + labor','1','LS','$1,100','$1,100'],
+            ['Plumbing Fixtures Allowance','4 baths + powder + laundry — at cost','1','LS','$14,000','$14,000'],
+            ['Kitchen Plumbing — Sink, DW, Ice Lines','Material + labor','1','LS','$1,800','$1,800'],
+            ['Exterior Hose Bibs (4 frost-free)','Material + install','4','EA','$140','$560'],
+          ]},
+          { name: "ELECTRICAL", rows: [
+            ['Electrical Service — 400A Underground','APS fees + panel material + labor','1','LS','$8,200','$8,200'],
+            ['Main Panel + Garage Sub Panel','Equipment at wholesale + labor','2','EA','$1,600','$3,200'],
+            ['Electrical Rough-In (licensed sub)','NM cable, conduit at garage/exterior','6,141','SF','$2.80','$17,195'],
+            ['Devices — Outlets, Switches, GFCI, AFCI','Material + install labor','1','LS','$4,800','$4,800'],
+            ['Light Fixtures Allowance','At cost, per owner selection','1','LS','$9,000','$9,000'],
+            ['Smoke & CO Detectors — Hardwired (12)','Material + wire-in','12','EA','$85','$1,020'],
+            ['Low Voltage Rough — Data, AV, Security','CAT6, coax, conduit — owner runs wire','1','LS','$3,200','$3,200'],
+          ]},
+        ],
+        subtotal: "$128,710", contingency: "$6,436 (5%)", total: "$135,146"
+      },
+      6: {
+        sections: [
+          { name: "INSULATION", rows: [
+            ['Batt — Exterior Walls (R-19, 2×6)','Material + install','9,200','SF','$0.95','$8,740'],
+            ['Blown — Attic (R-38)','Material + blow-in labor','6,141','SF','$1.10','$6,755'],
+            ['Perimeter Slab Foam (R-8)','Material + adhesive','650','LF','$4.50','$2,925'],
+          ]},
+          { name: "DRYWALL", rows: [
+            ['Drywall — 5/8" Type-X Garage Wall','Fire-rated, hang + tape','917','SF','$2.80','$2,568'],
+            ['Drywall — 1/2" Interior (Level 4 finish)','All living areas, hang + tape + finish','16,000','SF','$2.20','$35,200'],
+            ['Drywall — Moisture Resistant (Baths)','Hang + tape','2,400','SF','$2.60','$6,240'],
+            ['Coffered/Tray Ceiling Detail','Game room, master, family room','1','LS','$7,500','$7,500'],
+          ]},
+          { name: "FLOORING", rows: [
+            ['Tile Flooring — Entry, Baths, Kitchen','Material at wholesale + labor','2,800','SF','$8.50','$23,800'],
+            ['Engineered Hardwood / LVP — Living Areas','Material at cost + install labor','4,165','SF','$6.00','$24,990'],
+            ['Carpet — Bedrooms (4)','Mid-grade with 8 lb pad + labor','1,200','SF','$4.80','$5,760'],
+            ['Garage Floor — Epoxy Coating','2-part, owner applies','917','SF','$2.80','$2,568'],
+          ]},
+          { name: "DOORS, TRIM & MILLWORK", rows: [
+            ['Interior Doors — Shaker Solid Core (22)','Material at wholesale (8-0 height)','22','EA','$420','$9,240'],
+            ['Interior Door Hardware & Install','Hinges, levers, install labor','22','EA','$180','$3,960'],
+            ['Closet Systems — All Rooms','Material at cost + owner install','1','LS','$7,200','$7,200'],
+            ['Baseboard & Casing — 5.25" MDF','Material + paint-grade install','2,800','LF','$3.20','$8,960'],
+            ['Interior Paint — Walls & Ceilings','2 coats, owner hires painter','18,000','SF','$1.40','$25,200'],
+            ['Bar Cabinetry & Millwork','Semi-custom at trade cost','1','LS','$9,000','$9,000'],
+          ]},
+          { name: "KITCHEN & BATHS", rows: [
+            ['Kitchen Cabinets — Semi-Custom','At trade/wholesale pricing','1','LS','$24,000','$24,000'],
+            ['Kitchen Countertops — Quartz/Granite','Material at wholesale + fab + install','80','LF','$70','$5,600'],
+            ['Kitchen Appliances Allowance','At wholesale — owner selects','1','LS','$12,000','$12,000'],
+            ['Bath Vanities & Cabinetry (5 baths)','Trade pricing','1','LS','$14,000','$14,000'],
+            ['Bath Countertops & Mirrors','Material + fab','1','LS','$6,000','$6,000'],
+            ['Shower Tile & Frameless Glass','Material + labor','1','LS','$13,000','$13,000'],
+            ['Laundry Room Cabinets & Counter','Material + install','1','LS','$3,200','$3,200'],
+          ]},
+        ],
+        subtotal: "$275,406", contingency: "$13,770 (5%)", total: "$289,176"
+      },
+      7: {
+        sections: [
+          { name: "HARDSCAPE", rows: [
+            ['Front Covered Patio — Concrete/Pavers','Material + labor','638','SF','$9.00','$5,742'],
+            ['Rear Patio Pavers','Concrete paver, sand set','411','SF','$9.50','$3,905'],
+            ['Paver Driveway','Paver material + sand base + labor','3,200','SF','$11.00','$35,200'],
+            ['Exterior Steps & Landings','Concrete or stone treads','1','LS','$4,500','$4,500'],
+            ['Equipment Screen Wall (4 ft CMU)','Block + stucco to match, owner labor','1','LS','$3,200','$3,200'],
+          ]},
+          { name: "LANDSCAPING & IRRIGATION", rows: [
+            ['Landscape Design Fee','Designer allowance','1','LS','$2,200','$2,200'],
+            ['Plants — Trees, Shrubs, Groundcover','Material at nursery cost','1','LS','$14,000','$14,000'],
+            ['Irrigation System — Full Site','Drip + spray + smart controller','38,706','SF','$0.48','$18,579'],
+            ['Decomposed Granite (3" depth)','Material + weed barrier + metal edging','15,000','SF','$2.20','$33,000'],
+            ['Landscape Lighting — Low Voltage LED','Material + owner install','1','LS','$5,500','$5,500'],
+          ]},
+          { name: "SPECIALTY EXTERIOR", rows: [
+            ['Perimeter Block Wall — Paint & Sealer','Masonry paint + sealer, owner labor','4,800','SF','$1.80','$8,640'],
+            ['Trash Enclosure — CMU + Gate','Block + stucco + gate hardware','1','LS','$3,800','$3,800'],
+            ['Outdoor Gas Line — BBQ/Firepit','Extend from propane, licensed plumber','1','LS','$1,600','$1,600'],
+            ['Outdoor Kitchen Allowance','Countertop + rough-in, no appliances','1','LS','$7,000','$7,000'],
+            ['Pool Safety Fence (per Scottsdale ord.)','Temp or permanent per code','1','LS','$1,800','$1,800'],
+          ]},
+        ],
+        subtotal: "$148,666", contingency: "$7,433 (5%)", total: "$156,099"
+      },
+    }
+  },
+
+  // ── 75TH AVE BLOCK WALL ─────────────────────────────────────────
+  blockwall: {
+    tag: "Commercial — Site Work & Fencing",
+    title: "75th Ave Block Wall",
+    addr: "Phoenix, AZ 85043  |  North & West Property Lines",
+    badge: "Contractor Pricing",
+    sections: [
+      { name: "CMU BLOCK WALL — NORTH & WEST PROPERTY LINES", rows: [
+        ['CMU Block Wall (8" Standard)','Concrete masonry unit block, fully mortared & tooled joints','300','LF','$85.00','$25,500'],
+        ['1/2" Gravel — Maddison Gold','22 tons compacted base, drainage & backfill','22','TON','$285.00','$6,270'],
+        ['Dirt Haul Away','2 loads — excavated material off-site disposal','2','LOAD','$815.00','$1,630'],
+        ['Labor — CMU Wall Crew','Forming, setting, mortar, bracing & finishing','300','LF','$20.00','$6,000'],
+      ]},
+      { name: "METAL FENCING", rows: [
+        ['Metal Fence (Ornamental)','Custom powder-coated steel, per plan specifications','25','LF','$280.00','$7,000'],
+        ['Posts & Hardware','Concrete set posts, caps, fasteners','25','LF','$64.00','$1,600'],
+      ]},
+    ],
+    subtotal: "$48,000", contingency: "—", contractorFee: "$7,200 (15%)", total: "$55,200",
+    isSingle: true
+  },
+
+  // ── CHAPMAN RESIDENCE ────────────────────────────────────────────
+  chapman: {
+    tag: "Residential — Final Phase Completion",
+    title: "Chapman Residence",
+    addr: "Phoenix, AZ 85018  |  Full Scope Final Completion",
+    badge: "Contractor Pricing",
+    sections: [
+      { name: "01  |  ELECTRICAL", rows: [
+        ['Circuit — Garage Sub Panel','Additional circuit to new garage fridge from sub panel','1','LS','$980','$980'],
+        ['Extra Light — Front Driveway','Provide & install additional driveway light','1','EA','$150','$150'],
+      ]},
+      { name: "02  |  INTERIOR FINISHES & CARPENTRY", rows: [
+        ['Hang Curtains','Owner-provided curtains, 2 rooms','2','EA','$250','$500'],
+        ['Interior Touch-Up Paint','Touch-up following furniture move-in & setup','2','LS','$750','$1,500'],
+        ['Fireplace Cabinet Paint — Re-do','Re-do fireplace cabinet paint to specification','1','LS','$450','$450'],
+        ['Shaker Door Decorative Panels','Decorative panels added throughout home','1','LS','$4,550','$4,550'],
+        ['Laundry Room Cabinetry','Additional cabinetry — provide & install','1','LS','$4,850','$4,850'],
+        ['Closet Shelving Extras','Install additional closet shelving','1','LS','$250','$250'],
+        ['Drywall Repairs & Paint — Gym','Patch, texture & paint gym walls','1','LS','$400','$400'],
+        ['Ceiling Fans — Gym','Provide & install fans in gym','1','LS','$400','$400'],
+        ['Reverse Osmosis Water System','RO system added in kitchen — provide & install','1','LS','$650','$650'],
+      ]},
+      { name: "03  |  FIREPLACE DESIGN & BUILD", rows: [
+        ['Fireplace — Full Design & Build','Fireplace unit, framing & electrical, marble tile, cabinetry (custom color), floating shelving, countertop','1','LS','$19,843','$19,843'],
+      ]},
+      { name: "04  |  MECHANICAL, PLUMBING & GAS", rows: [
+        ['Outdoor Gas Line — Pizza Maker','Extend gas line to outdoor kitchen area','1','LS','$600','$600'],
+        ['Pentair Pool Heater','Gas & plumbing install — Pentair heater','1','LS','$4,379','$4,379'],
+      ]},
+      { name: "05  |  EXTERIOR, LANDSCAPING & SITE", rows: [
+        ['Outdoor Lighting Package','48 spot lights, 2 step lights, 2 flood lights — provide & install','52','EA','$125','$6,500'],
+        ['Landscaping — Plants, Irrigation & Edging','Plants, irrigation, metal edging & gravel. 9 Ficus trees (north side) with irrigation','1','LS','$5,450','$5,450'],
+        ['Power Wash — House','Full exterior power wash','1','LS','$250','$250'],
+        ['Paint — Back Patio','Prep, prime & paint back patio surfaces','1','LS','$700','$700'],
+        ['Paint — Exterior Perimeter Block Wall','Paint & primer, full exterior perimeter block wall','1','LS','$4,800','$4,800'],
+        ['Metal Fencing & Gates — Front','Metal fencing and gates at front of house','1','LS','$3,100','$3,100'],
+        ['Gutters','Supply & install gutters','1','LS','$2,680','$2,680'],
+        ['Retaining Wall Extensions','North side of backyard near rain storm wash','1','LS','$2,600','$2,600'],
+        ['Backyard Architect Drawings','As-built / design drawings for backyard','1','LS','$800','$800'],
+        ['Decko Drain + Underground Drainage','Slot drain & underground drainage both sides of yard','1','LS','$3,800','$3,800'],
+      ]},
+      { name: "06  |  POOL & WATER FEATURES", rows: [
+        ['Temporary Pool Fence','Temporary fence to pass inspection','1','LS','$800','$800'],
+        ['Pool Equipment Screen Wall','Block wall screen for pool equipment','1','LS','$750','$750'],
+        ['Pool Pole & Net','Provide x2','2','EA','$100','$200'],
+        ['Pool Wheel & Leaf Skimmer','Deluxe — provide x2','2','EA','$389','$778'],
+        ['Retractable Hoses','Provide & install x2','2','EA','$191.56','$383'],
+        ['Glass for Fire Pit','Decorative fire pit glass','1','LS','$200','$200'],
+      ]},
+      { name: "07  |  MISCELLANEOUS & CLOSEOUT", rows: [
+        ['Trash Haul Away','2 dumpster loads after homeowner move-in','2','LOAD','$300','$600'],
+        ['Maid Cleaning','Post-construction cleaning','1','LS','$350','$350'],
+        ['Household Goods Shipping','Shipping prior to homeowner arrival','1','LS','$463.33','$463'],
+      ]},
+    ],
+    subtotal: "$74,706", contractorFee: "—", total: "$74,706",
+    isSingle: true
+  }
+};
+
+// ── RENDER FUNCTIONS ─────────────────────────────────────────────────
+
+function buildSaddleContent(data) {
+  // Summary table
+  let html = `
+    <div class="est-project-bar">
+      <div>
+        <div class="est-project-name">${data.title}</div>
+        <div class="est-project-addr">${data.addr}</div>
+      </div>
+      <div class="est-badge">${data.badge}</div>
+    </div>
+    <table class="phase-summary">
+      <thead><tr>
+        <th style="width:50px">PH</th>
+        <th>Scope of Work</th>
+        <th>Estimate Total</th>
+      </tr></thead>
+      <tbody>
+        ${data.phases.map(ph => `
+          <tr>
+            <td class="phase-num">${ph.num}</td>
+            <td class="phase-name">${ph.name}</td>
+            <td class="phase-amt">${ph.total}</td>
+          </tr>`).join('')}
+        <tr class="grand-row">
+          <td colspan="2">Total Project Estimate (All Phases)</td>
+          <td>${data.grand}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--mid);margin-bottom:24px;text-align:right;">Cost per SF: ${data.sf}</p>
+    <p style="font-size:10px;color:var(--mid);margin-bottom:24px;font-style:italic;">Owner-builder / contractor-seller pricing. No GC overhead or profit. Trade & wholesale material pricing. 5% contingency per phase. Pool/spa excluded. Scottsdale AZ market, 2023.</p>
+  `;
+
+  // Phase tabs
+  html += `<div class="phase-tabs">`;
+  data.phases.forEach(ph => {
+    html += `<div class="phase-tab${ph.num===1?' active':''}" onclick="switchPhase(${ph.num})">Phase ${ph.num}</div>`;
+  });
+  html += `</div>`;
+
+  // Phase detail panels
+  data.phases.forEach(ph => {
+    const d = data.detail[ph.num];
+    html += `<div class="phase-content${ph.num===1?' active':''}" id="phase-panel-${ph.num}">`;
+    html += `<p style="font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Phase ${ph.num} — ${ph.name}</p>`;
+    html += `<table class="est-table"><thead><tr>
+      <th>Description</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Unit Price</th><th class="r">Amount</th>
+    </tr></thead><tbody>`;
+    d.sections.forEach(sec => {
+      html += `<tr class="section-hdr"><td colspan="5">${sec.name}</td></tr>`;
+      sec.rows.forEach(([desc, sub, qty, unit, up, amt]) => {
+        html += `<tr><td><div class="desc-main">${desc}</div><div class="desc-sub">${sub}</div></td>
+          <td class="r">${qty}</td><td class="r">${unit}</td><td class="r">${up}</td><td class="r">${amt}</td></tr>`;
+      });
+    });
+    html += `<tr class="subtotal-row"><td colspan="4" style="text-align:right;font-weight:500;">Phase ${ph.num} Subtotal</td><td class="r">${d.subtotal}</td></tr>`;
+    html += `<tr class="subtotal-row"><td colspan="4" style="text-align:right;color:var(--mid);">Contingency (5%)</td><td class="r" style="color:var(--mid)">${d.contingency}</td></tr>`;
+    html += `<tr class="grand-total-row"><td colspan="4" style="text-align:right;">Phase ${ph.num} Total</td><td class="r">${d.total}</td></tr>`;
+    html += `</tbody></table></div>`;
+  });
+
+  return html;
+}
+
+function buildSingleContent(data) {
+  let html = `
+    <div class="est-project-bar">
+      <div>
+        <div class="est-project-name">${data.title}</div>
+        <div class="est-project-addr">${data.addr}</div>
+      </div>
+      <div class="est-badge">${data.badge}</div>
+    </div>
+    <table class="est-table"><thead><tr>
+      <th>Description</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Unit Price</th><th class="r">Amount</th>
+    </tr></thead><tbody>
+  `;
+  data.sections.forEach(sec => {
+    html += `<tr class="section-hdr"><td colspan="5">${sec.name}</td></tr>`;
+    sec.rows.forEach(([desc, sub, qty, unit, up, amt]) => {
+      html += `<tr><td><div class="desc-main">${desc}</div><div class="desc-sub">${sub}</div></td>
+        <td class="r">${qty}</td><td class="r">${unit}</td><td class="r">${up}</td><td class="r">${amt}</td></tr>`;
+    });
+  });
+  html += `<tr class="subtotal-row"><td colspan="4" style="text-align:right;font-weight:500;">Subtotal — Labor & Materials</td><td class="r">${data.subtotal}</td></tr>`;
+  if (data.contractorFee && data.contractorFee !== '—') {
+    html += `<tr class="subtotal-row"><td colspan="4" style="text-align:right;color:var(--mid);">Contractor Fee</td><td class="r" style="color:var(--mid)">${data.contractorFee}</td></tr>`;
+  }
+  html += `<tr class="grand-total-row"><td colspan="4" style="text-align:right;">Grand Total Estimate</td><td class="r">${data.total}</td></tr>`;
+  html += `</tbody></table>`;
+  return html;
+}
+
+// ── MODAL CONTROLS ───────────────────────────────────────────────────
+function openModal(key) {
+  const data = estimates[key];
+  document.getElementById('modal-tag').textContent = data.tag;
+  document.getElementById('modal-title').textContent = data.title;
+  const body = document.getElementById('modal-body');
+  body.innerHTML = data.isSingle ? buildSingleContent(data) : buildSaddleContent(data);
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalBtn();
+}
+
+function closeModalBtn() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function switchPhase(num) {
+  document.querySelectorAll('.phase-tab').forEach((t, i) => t.classList.toggle('active', i === num - 1));
+  document.querySelectorAll('.phase-content').forEach(p => p.classList.remove('active'));
+  document.getElementById(`phase-panel-${num}`).classList.add('active');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+</script>
+</body>
+</html>
